@@ -7,20 +7,20 @@
     "bls:LNS14000000": "October 2026",
     "bls:CES0500000003": "October 2026",
     "bls:JTS000000000000000JOL": "October 2026",
-    "eia:Crude inventories ex-SPR (k bbl)": "2026-11-20",
-    "fred:DFF": "2026-12-01",
+    "eia:Crude inventories ex-SPR (k bbl)": "2026-11-27",
+    "fred:DFF": "2026-12-02",
     "fred:T10Y2Y": "2026-12-02",
-    "fred:DGS2": "2026-12-01",
-    "fred:BAMLH0A0HYM2": "2026-12-01",
-    "fred:BAMLC0A0CM": "2026-12-01",
+    "fred:DGS2": "2026-12-02",
+    "fred:BAMLH0A0HYM2": "2026-12-02",
+    "fred:BAMLC0A0CM": "2026-12-02",
     "fred:UMCSENT": "2026-10-01",
     "fred:RSAFS": "2026-10-01",
-    "fred:ICSA": "2026-11-21",
-    "eia:Natural gas storage (Bcf)": "2026-11-20"
+    "fred:ICSA": "2026-11-28",
+    "eia:Natural gas storage (Bcf)": "2026-11-27"
   },
   "sent": {
     "morning": "2026-12-03",
-    "close": "2026-12-02",
+    "close": "2026-12-03",
     "weekly": "2026-11-28"
   },
   "morning_headlines": {
@@ -38,7 +38,7 @@
       "Four dormant Satoshi-era Bitcoin wallets move 200 BTC"
     ]
   },
-  "last_run": "2026-12-03T15:14:03+00:00",
+  "last_run": "2026-12-03T21:28:17+00:00",
   "newsletter_seen": [
     "<010001a125e6446e-738d1260-25a4-4d11-ba65-f1fd8c0005ad-000000@email.amazonses.com>",
     "<20261010085755.47871346.656693@sailthru.com>",
@@ -499,22 +499,29 @@
     "<20261203054031.48718916.679350@sailthru.com>",
     "<3oCbJP7dRfiLYYflV08ZcQ@geopod-ismtpd-203>",
     "<20261203.115143.7de8bdc4@mta9>",
-    "<20261203072902.48734732.486692@sailthru.com>"
+    "<20261203072902.48734732.486692@sailthru.com>",
+    "<20261203082926.48736342.34637@sailthru.com>",
+    "<20261203094543.48739245.579424@sailthru.com>",
+    "<20261203095619.48739473.256090@sailthru.com>",
+    "<20261203115812.48741616.161253@sailthru.com>",
+    "<17.D0.19900.A0DB11B6@i-077e5056b21873bd4.mta1vrest.sd.prd.sparkpost>"
   ],
   "close_headlines": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "items": [
-      "Dow outperforms as chip stocks drag Nasdaq lower",
-      "ADP private payrolls rise 76,000 in November, slightly below consensus",
-      "Stran to acquire Harte Hanks for $35 million in all-cash deal",
-      "Trump administration may seek Nvidia equity stake, echoing Intel deal",
-      "Congress passes BAAJA permitting overhaul; bill heads to Trump",
-      "Lawmakers call Huang 'evasive' after 12-hour closed-door testimony",
-      "NSA calls for immediate transition to post-quantum cryptography",
-      "Databricks in talks to raise $2-3 billion at $232 billion valuation",
-      "Meta nears deals worth tens of billions to lease Google TPUs",
-      "Amazon releases Ergo, its 'most capable' open-weight AI model",
-      "Google to invest $17 billion in Georgia data center campus"
+      "Markets recover from morning slide as encryption panic fades",
+      "Oil tumbles over 3% on inventory build",
+      "Gold jumps 2.3% as bitcoin slides",
+      "Jobless claims hit lowest since 1969 at 181,000",
+      "ISM services index hits nine-month high",
+      "Quantum computing and cybersecurity stocks surge on encryption fears",
+      "Crypto-linked stocks crater alongside bitcoin",
+      "Hershey files Built Brands acquisition",
+      "Stran acquires Harte Hanks for $4.60 per share",
+      "Jensen Huang admits chips were smuggled to China in combative Senate hearing",
+      "Utah Gov. Cox proposes $33.3B state budget",
+      "NSA asked OpenAI and Anthropic to pause cryptography research",
+      "Cloudflare says 73% of traffic already uses post-quantum encryption"
     ]
   }
 }
