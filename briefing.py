@@ -1136,6 +1136,7 @@ NEWSLETTER_NAMES = [   # sender fragment -> display name
     ("macroglide", "MacroGlide"), ("execsum", "Exec Sum"), ("mike@axios", "Axios AM/PM"),
     ("markets@axios", "Axios Markets"), ("macro@axios", "Axios Macro"), ("closer@axios", "Axios Closer"),
     ("dan@axios", "Axios Pro Rata"), ("lucinda.shen@axios", "Axios Pro Rata"), ("saltlakecity@axios", "Axios Salt Lake City"),
+    ("2028@axios", "Axios 2028"), ("ai.plus@axios", "Axios AI+"), ("aiplus@axios", "Axios AI+"),
     ("thedailypeel", "The Daily Peel"), ("shortsqueez", "Short Squeez"), ("bloomberg", "Money Stuff (Matt Levine)"), ("ethmos", "Ethmos (AI summary)"),
     ("thewallstreetrollup", "The Wall Street Rollup"), ("wso-weekly", "WSO Weekly"), ("aswathdamodaran", "Aswath Damodaran"),
     ("paripassu", "Pari Passu"), ("illiquidinsights", "Illiquid Insights"), ("gs.com", "Goldman Sachs Briefings"),
@@ -1145,6 +1146,7 @@ NEWSLETTER_NAMES = [   # sender fragment -> display name
 def newsletter_name(sender):
     return next((name for frag, name in NEWSLETTER_NAMES if frag in sender), sender)
 
+WEEKLY_ALSO = ("2028@axios", "ai.plus@axios", "aiplus@axios")   # daily sources also fed into the weekly
 DEEP_SOURCES = ("ethmos", "aswathdamodaran", "paripassu", "illiquidinsights", "gs.com", "wso-weekly", "stls.frb.org")
 
 def _decode(h):
@@ -1255,7 +1257,8 @@ def gather_newsletters(edition, hours, state):
                               reread=("news.bloomberg.com",) if edition == "weekly" else ())   # weekly re-reads Money Stuff for its analysis
     is_deep = lambda e: any(k in e["sender"] for k in DEEP_SOURCES)
     if edition == "weekly":   # weekly: deep-analysis pieces plus weekly wrap-ups
-        emails = [e for e in emails if is_deep(e) or "weekly" in e["subject"].lower() or "news.bloomberg.com" in e["sender"]]
+        emails = [e for e in emails if is_deep(e) or "weekly" in e["subject"].lower() or "news.bloomberg.com" in e["sender"]
+                  or any(k in e["sender"] for k in WEEKLY_ALSO)]
     else:                     # daily: news only; essays wait for the weekly
         emails = [e for e in emails if not is_deep(e)]
     with ThreadPoolExecutor(max_workers=4) as pool:
