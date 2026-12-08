@@ -19,32 +19,29 @@
     "eia:Natural gas storage (Bcf)": "2026-11-27"
   },
   "sent": {
-    "morning": "2026-12-07",
+    "morning": "2026-12-08",
     "close": "2026-12-07",
     "weekly": "2026-12-05"
   },
   "morning_headlines": {
-    "2026-12-07": [
-      "Tesla drops 7% pre-market after SpaceX merger talks collapse",
-      "Bitcoin rebounds to $47K after weekend crash to two-year lows",
-      "Oil edges higher as tanker attacks off UAE raise supply concerns",
-      "Fed expected to hike 25 bps Wednesday despite soft jobs data",
-      "CPI data Thursday will test inflation trajectory",
-      "Blue Origin raises $10B+ at $140B valuation in first outside round",
-      "Trump Media covers $25M margin call on Bitcoin-backed loan",
-      "Israel's Eisenkot says he formed government; Knesset vote expected this week",
-      "Schumer confirms 2028 retirement, sets 60-seat majority goal",
-      "NSA weighing restrictions on AI cryptography research after lab disclosures",
-      "Anthropic mathematician uses Claude to prove Riemann hypothesis"
+    "2026-12-08": [
+      "Futures recover as Asia steadies ahead of Fed meeting",
+      "Chip stocks lead pre-market movers on AI rebound",
+      "FOMC meeting begins today; 25bp hike priced at 95%",
+      "Data on deck: trade balance, productivity, and 10-year auction",
+      "AI credibility gap widens as investors discount management claims",
+      "Jane Street commits another $3 billion to CoreWeave",
+      "C.H. Robinson closes $3 billion notes offering for RXO acquisition",
+      "New York Times buys Letterboxd for $330 million",
+      "Pentagon preps to pause Ukraine aid if government shuts down",
+      "Far right takes power in German state for first time since WWII",
+      "Nvidia faces Dec 9 deadline to file delayed 10-Q",
+      "Accenture fires Americas CEO over undisclosed employee relationship",
+      "EU designates AWS and Azure as DMA gatekeepers"
     ]
   },
-  "last_run": "2026-12-08T07:56:36+00:00",
+  "last_run": "2026-12-08T12:32:53+00:00",
   "newsletter_seen": [
-    "<20261009172915.47867993.454604@sailthru.com>",
-    "<20261009152206.47865966.489436@sailthru.com>",
-    "<0F.D8.50685.9FF09CA6@i-0c558755265bae01b.mta1vrest.sd.prd.sparkpost>",
-    "<20261009115844.47863171.558480@sailthru.com>",
-    "<20261009100539.47861440.175388@sailthru.com>",
     "<20261009082926.47859910.34760@sailthru.com>",
     "<010001a12b0ca156-dffe0df1-7840-43cb-85ab-9541dc7e459a-000000@email.amazonses.com>",
     "<20261011085924.47876384.673778@sailthru.com>",
@@ -539,7 +536,12 @@
     "<20261207093908.48780318.137756@sailthru.com>",
     "<20261207120230.48782834.523713@sailthru.com>",
     "<96.9B.30218.F94071B6@i-09f2ee1788c2e9e44.mta1vrest.sd.prd.sparkpost>",
-    "<20261207210007.6b171e578e536f01a455a5e5@sailthru.com>"
+    "<20261207210007.6b171e578e536f01a455a5e5@sailthru.com>",
+    "<20261208.093250.362af038@mta5>",
+    "<010001a255341f60-455d5a4a-8436-4cfc-9be6-90244af5cd7e-000000@email.amazonses.com>",
+    "<20261208053148.48789823.629876@sailthru.com>",
+    "<20261208.115202.f1e0ac3c@mta10>",
+    "<20261208072837.48805054.582138@sailthru.com>"
   ],
   "close_headlines": {
     "date": "2026-12-07",
