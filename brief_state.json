@@ -7,12 +7,12 @@
     "bls:LNS14000000": "November 2026",
     "bls:CES0500000003": "November 2026",
     "bls:JTS000000000000000JOL": "October 2026",
-    "eia:Crude inventories ex-SPR (k bbl)": "2026-11-27",
-    "fred:DFF": "2026-12-07",
-    "fred:T10Y2Y": "2026-12-08",
-    "fred:DGS2": "2026-12-07",
-    "fred:BAMLH0A0HYM2": "2026-12-07",
-    "fred:BAMLC0A0CM": "2026-12-07",
+    "eia:Crude inventories ex-SPR (k bbl)": "2026-12-04",
+    "fred:DFF": "2026-12-08",
+    "fred:T10Y2Y": "2026-12-09",
+    "fred:DGS2": "2026-12-08",
+    "fred:BAMLH0A0HYM2": "2026-12-08",
+    "fred:BAMLC0A0CM": "2026-12-08",
     "fred:UMCSENT": "2026-10-01",
     "fred:RSAFS": "2026-10-01",
     "fred:ICSA": "2026-11-28",
@@ -20,7 +20,7 @@
   },
   "sent": {
     "morning": "2026-12-09",
-    "close": "2026-12-08",
+    "close": "2026-12-09",
     "weekly": "2026-12-05"
   },
   "morning_headlines": {
@@ -37,13 +37,8 @@
       "Anthropic blocks Claude from cryptography-cracking uses"
     ]
   },
-  "last_run": "2026-12-09T12:32:48+00:00",
+  "last_run": "2026-12-09T23:03:30+00:00",
   "newsletter_seen": [
-    "<xMohPS9tQRWSqYIM8WWyuw@geopod-ismtpd-29>",
-    "<20261013.105128.25fc3063@mta26>",
-    "<20261013071140.47905306.230110@sailthru.com>",
-    "<20261013072902.47905405.536847@sailthru.com>",
-    "<20261013082912.47906706.34321@sailthru.com>",
     "<20261013115816.47911610.288594@sailthru.com>",
     "<5A.88.59582.F007ECA6@i-04dac57fef8a85b96.mta1vrest.sd.prd.sparkpost>",
     "<20261013150036.47914221.495416@sailthru.com>",
@@ -538,21 +533,28 @@
     "<20261209.114128.f28155b2@mta31>",
     "<20261209.115135.7183ced9@mta8>",
     "<NH8xPmrNTkWV91CWMrrhRw@geopod-ismtpd-211>",
-    "<20261209072858.48822044.450478@sailthru.com>"
+    "<20261209072858.48822044.450478@sailthru.com>",
+    "<20261209082911.48822649.35124@sailthru.com>",
+    "<20261209092825.48823526.139958@sailthru.com>",
+    "<20261209095853.48823864.126664@sailthru.com>",
+    "<20261209115827.48825649.505661@sailthru.com>",
+    "<73.0A.29960.87EA91B6@i-02644287eb44601db.mta1vrest.sd.prd.sparkpost>"
   ],
   "close_headlines": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "items": [
-      "Tech leads rebound ahead of Fed; yields flat, VIX drops 6%",
-      "Small caps underperform as Russell 2000 slips 0.32%",
-      "FOMC meeting underway; Wednesday decision in focus",
-      "Franco-Nevada pays $2.75 billion for Rio Tinto silver stream",
-      "Supreme Court weighs Arizona voter citizenship laws",
-      "DOJ charges Chinese executive in Nvidia chip smuggling scheme",
-      "Microsoft urges Congress to pass AI safety laws by July 2027",
-      "NSA says foreign actors actively targeting U.S. AI labs",
-      "SEC proposes easier crypto custody rules for broker-dealers",
-      "Nvidia hires recruiter for first-ever Chief Compliance Officer"
+      "Fed hikes 25bps to 4.00%-4.25%, signals two more increases in 2027",
+      "Yields fall as bond market absorbs hawkish Fed message",
+      "Fed's Warsh emphasizes inflation fight, brushes off Trump pressure",
+      "Crude inventories rise; Brent falls nearly 3%",
+      "Gundlach warns of credit deterioration as Fed points to more hikes",
+      "Samsung to buy Modexus for $14.5 billion in largest Korean overseas deal",
+      "General Catalyst commits $2 billion to Ro in novel customer-acquisition financing",
+      "House passes stopgap funding bill to avert government shutdown",
+      "FBI director Patel makes unusual Moscow visit",
+      "Nvidia files delayed 10-Q, discloses SEC, DOJ, and state investigations",
+      "Broadcom beats on Q4, AI chip sales soar 245%",
+      "Apollo chief warns Nvidia turmoil could undermine AI investment boom"
     ]
   }
 }
