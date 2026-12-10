@@ -19,32 +19,31 @@
     "eia:Natural gas storage (Bcf)": "2026-11-27"
   },
   "sent": {
-    "morning": "2026-12-09",
+    "morning": "2026-12-10",
     "close": "2026-12-09",
     "weekly": "2026-12-05"
   },
   "morning_headlines": {
-    "2026-12-09": [
-      "Tech futures slide ahead of Fed decision; Nvidia faces 10-Q deadline",
-      "Bitcoin down 40% in 2026 as AI threatens encryption standards",
-      "Fed expected to raise rates 25bps to 4.00%-4.25%; Trump urged a cut",
-      "U.S. trade deficit widens 15% to $120.3 billion on AI-related imports",
-      "New rule opens 401(k) plans to private equity, crypto, and real estate",
-      "IRS awards record $310 million whistleblower payout for offshore tax scheme",
-      "DOJ charges Chinese executive with helping Megaspeed divert $2.5 billion in Nvidia chips to China",
-      "Trump administration recruiting AI-skilled engineers for federal cybersecurity",
-      "Exa raises $500 million Series D at $7 billion valuation for AI agent search",
-      "Anthropic blocks Claude from cryptography-cracking uses"
+    "2026-12-10": [
+      "Futures slide on AI infrastructure financing fears",
+      "SoftBank perpetual bond spread hits record on redemption fears",
+      "Bitcoin reclaims $50,000 after Google quantum paper eases fears",
+      "November CPI due at 6:30am MT, may ease with falling gas prices",
+      "November home sales hit lowest since 2010",
+      "AI stocks now a third of average retail portfolio",
+      "Apollo elevates John Zito to CEO of asset management, signaling succession",
+      "Clearlake buys golf operator Troon for $2 billion",
+      "House passes bill to bar Chinese automakers from US until 2042",
+      "Israel set to swear in Eisenkot government, ending Netanyahu era",
+      "Trump admin strips ABA of law school accreditation power",
+      "Nscale pauses $45 billion Anthropic data center over financing",
+      "Adobe beats Q4 but weak guidance sends shares down 6.5% pre-market",
+      "AI-assisted hacking wave hits 17 state unemployment systems",
+      "Jensen Huang to take $1 salary through fiscal 2028"
     ]
   },
-  "last_run": "2026-12-10T10:55:00+00:00",
+  "last_run": "2026-12-10T12:33:03+00:00",
   "newsletter_seen": [
-    "<20261013115816.47911610.288594@sailthru.com>",
-    "<5A.88.59582.F007ECA6@i-04dac57fef8a85b96.mta1vrest.sd.prd.sparkpost>",
-    "<20261013150036.47914221.495416@sailthru.com>",
-    "<20261013173628.47916300.343971@sailthru.com>",
-    "<1546149568.217057.1791928409683@lva2-app68343.prod.linkedin.com>",
-    "<20261013213255.47917533.384755@sailthru.com>",
     "<pPBx9O1YSjGjVDOCGsqNKg@geopod-ismtpd-74>",
     "<010001a139bf6f77-f73a20e7-4d47-4272-96f2-815e59997340-000000@email.amazonses.com>",
     "<20261014054051.47918249.643777@sailthru.com>",
@@ -538,7 +537,13 @@
     "<20261209092825.48823526.139958@sailthru.com>",
     "<20261209095853.48823864.126664@sailthru.com>",
     "<20261209115827.48825649.505661@sailthru.com>",
-    "<73.0A.29960.87EA91B6@i-02644287eb44601db.mta1vrest.sd.prd.sparkpost>"
+    "<73.0A.29960.87EA91B6@i-02644287eb44601db.mta1vrest.sd.prd.sparkpost>",
+    "<VmPsvIBYSmmQisE-klKUvg@geopod-ismtpd-151>",
+    "<010001a25f80d699-a00f1c4a-4dd4-4eba-b24b-b90594e6cc05-000000@email.amazonses.com>",
+    "<20261210055014.48833090.492807@sailthru.com>",
+    "<20261210.115110.8960c29d@mta12>",
+    "<Wkosa7M8Q7uEKMHh6L225A@geopod-ismtpd-24>",
+    "<20261210072905.48848971.509248@sailthru.com>"
   ],
   "close_headlines": {
     "date": "2026-12-09",
