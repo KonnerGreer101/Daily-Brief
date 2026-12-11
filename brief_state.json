@@ -25,25 +25,21 @@
   },
   "morning_headlines": {
     "2026-12-11": [
-      "Futures recover modestly; Broadcom soars on AI chip blowout",
-      "Adobe beats estimates but weak 2027 outlook disappoints",
-      "Chip stocks split: Micron and AMD up, Dell and energy names down in pre-market",
-      "Bank regulators finalize Basel III capital rules, cutting big-bank requirements by 4%",
-      "CGI outage threatens state government payrolls across six states",
-      "Fundstrat's Tom Lee sees 'buyers' strike' with 95% historical win rate ahead",
-      "Bank of America warns recession-defensive stocks may be a trap",
-      "Salesforce in talks to acquire AI security startup Noma for $1.6-1.7 billion",
-      "DeepSeek targets $250 billion IPO valuation for Shanghai listing",
-      "JPMorgan's Daniel Pinto departs with $115 million retention award",
-      "Federal ban on intoxicating hemp products takes effect today",
-      "Anthropic raises catastrophic AI risk rating from 'low' to 'uncertain'",
-      "AI 'soft nationalization' talks hit security clearance snag",
-      "Dario Amodei named Time Person of the Year"
+      "Broadcom beats estimates, raises AI revenue outlook to $125B; stock climbs 4% after hours",
+      "Dell falls 5% premarket on AI financing fears; Micron up 3% on buyback momentum",
+      "Federal deficit jumps 28% in first two months of fiscal 2027",
+      "Bank regulators finalize Basel III endgame, cutting big-bank capital requirements by 4.1%",
+      "Axios: AI buildout financing under strain as Nvidia's backstop role faces scrutiny",
+      "Salesforce in talks to acquire AI security startup Noma for up to $1.7B",
+      "FS Credit funds announce $4B merger to create major private credit vehicle",
+      "Trump invites new Israeli PM Eisenkot to White House after Netanyahu ouster",
+      "Nscale pauses 8-gigawatt West Virginia data center as Nvidia financing talks drag",
+      "Principal Financial cyberattack locks out 83 million customers from 401(k) accounts",
+      "Time names Anthropic CEO Dario Amodei Person of the Year"
     ]
   },
-  "last_run": "2026-12-11T11:53:12+00:00",
+  "last_run": "2026-12-11T12:32:49+00:00",
   "newsletter_seen": [
-    "<20261014170839.47928047.191078@sailthru.com>",
     "<20261014212951.47929536.431590@sailthru.com>",
     "<Q3dLpn9dTPCiXCTcdCWl_A@geopod-ismtpd-34>",
     "<010001a13ee5cd45-3545258d-aabe-44c2-8265-a19e346335f9-000000@email.amazonses.com>",
@@ -542,7 +538,8 @@
     "<010001a264a73360-3642dfde-99c9-4704-9c5a-ceb75fff36fa-000000@email.amazonses.com>",
     "<20261211061642.48865697.539109@sailthru.com>",
     "<20261211.114146.cc04126b@mta19>",
-    "<20261211.115116.70953abd@mta17>"
+    "<20261211.115116.70953abd@mta17>",
+    "<20261211072913.48866639.544851@sailthru.com>"
   ],
   "close_headlines": {
     "date": "2026-12-10",
