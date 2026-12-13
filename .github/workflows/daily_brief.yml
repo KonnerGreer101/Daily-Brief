@@ -6,7 +6,6 @@ on:
     - cron: '30 12 * * 1-5'   # Morning: 5:30 AM MT during standard time
     - cron: '0 22 * * 1-5'    # Close: 4:00 PM MT during daylight time
     - cron: '0 23 * * 1-5'    # Close: 4:00 PM MT during standard time
-    - cron: '0 17 * * 6'      # Weekly: Saturday 11:00 AM MT (10:00 AM in winter), after WSO arrives
   workflow_dispatch:
     inputs:
       edition:
