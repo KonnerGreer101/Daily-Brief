@@ -1725,7 +1725,7 @@ body{background:#f0ece4;font-family:'Source Sans 3',Georgia,sans-serif;color:#1a
 .wwm p{font-size:13.5px;color:#3a3a3a;margin-bottom:8px;line-height:1.65;padding-left:12px;border-left:2px solid #e2ddd4}
 .wwm p strong{color:#0d1b2a}
 /* Market tiles */
-.tile-grid{width:100%;margin:0 -6px 16px;border-collapse:separate;table-layout:fixed}
+.tile-grid{width:100%;margin:0 0 16px;border-collapse:separate;table-layout:fixed}
 .tile{background:#f0ece4;padding:10px 12px;border:1px solid #e2ddd4;border-radius:2px}
 .tile-lbl{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#8a9bb0;margin-bottom:3px}
 .tile-val{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#0d1b2a}
@@ -1987,8 +1987,9 @@ def top_movers(tm):
 def watch_list(items):
     html = ""
     for i, w in enumerate(items or [], 1):
-        html += (f'<div class="watch"><div class="watch-num">{i}</div><div class="watch-content">'
-                 f'<div class="watch-item">{e(w.get("item",""))}</div><div class="watch-why">{e(w.get("why",""))}</div></div></div>')
+        html += (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="watch" style="display:table">'
+                 f'<tr><td class="watch-num" width="34" valign="top">{i}</td><td class="watch-content" valign="top">'
+                 f'<div class="watch-item">{e(w.get("item",""))}</div><div class="watch-why">{e(w.get("why",""))}</div></td></tr></table>')
     return html
 
 def x_section(tx):
