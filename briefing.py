@@ -1725,8 +1725,8 @@ body{background:#f0ece4;font-family:'Source Sans 3',Georgia,sans-serif;color:#1a
 .wwm p{font-size:13.5px;color:#3a3a3a;margin-bottom:8px;line-height:1.65;padding-left:12px;border-left:2px solid #e2ddd4}
 .wwm p strong{color:#0d1b2a}
 /* Market tiles */
-.tile-grid{display:flex;flex-wrap:wrap;gap:0;margin-bottom:16px}
-.tile{flex:1 1 28%;background:#f0ece4;padding:10px 12px;border:1px solid #e2ddd4;margin:3px;border-radius:2px;min-width:130px}
+.tile-grid{width:100%;margin:0 -6px 16px;border-collapse:separate;table-layout:fixed}
+.tile{background:#f0ece4;padding:10px 12px;border:1px solid #e2ddd4;border-radius:2px}
 .tile-lbl{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#8a9bb0;margin-bottom:3px}
 .tile-val{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#0d1b2a}
 .tile-chg{font-size:11px;font-weight:600;margin-top:2px}
@@ -1858,9 +1858,14 @@ def tiles(quotes, order):
             val = f"{q['price']:.2f}%" if is_rate else (f"${q['price']:,.2f}" if sym in ("CL=F", "BZ=F", "GC=F") else f"{q['price']:,.2f}")
             chg = f"{q['change_pct']:+.2f}%"
             color = "#1e4d2b" if q["change_pct"] > 0 else ("#8b1a1a" if q["change_pct"] < 0 else "#8a9bb0")
-        out.append(f'<div class="tile"><div class="tile-lbl">{e(q["name"])}</div><div class="tile-val">{val}</div>'
-                   f'<div class="tile-chg" style="color:{color}">{chg}</div></div>')
-    return f'<div class="tile-grid">{"".join(out)}</div>' if out else ""
+        out.append(f'<td class="tile" width="33%" valign="top"><div class="tile-lbl">{e(q["name"])}</div><div class="tile-val">{val}</div>'
+                   f'<div class="tile-chg" style="color:{color}">{chg}</div></td>')
+    if not out:
+        return ""
+    # Email-safe grid: a table, 3 tiles per row (Gmail ignores flex-wrap)
+    out += ['<td width="33%"></td>'] * (-len(out) % 3)
+    rows = "".join(f'<tr>{"".join(out[i:i + 3])}</tr>' for i in range(0, len(out), 3))
+    return f'<table class="tile-grid" role="presentation" width="100%" cellpadding="0" cellspacing="6">{rows}</table>'
 
 def section(label, color, title, body, last=False):
     if not body:
