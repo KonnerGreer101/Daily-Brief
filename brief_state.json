@@ -20,7 +20,7 @@
   },
   "sent": {
     "morning": "2026-12-11",
-    "close": "2026-12-11",
+    "close": "2026-12-13",
     "weekly": "2026-12-12"
   },
   "morning_headlines": {
@@ -38,11 +38,8 @@
       "Time names Anthropic CEO Dario Amodei Person of the Year"
     ]
   },
-  "last_run": "2026-12-13T06:49:17+00:00",
+  "last_run": "2026-12-13T23:08:55+00:00",
   "newsletter_seen": [
-    "<20261015173507.47957024.383340@sailthru.com>",
-    "<20261015212923.47958580.383787@sailthru.com>",
-    "<6G3dWjwZQHKdCSb7gpUMBw@geopod-ismtpd-53>",
     "<010001a1440c2601-83919398-0ed1-43dc-a25a-e416b20c9fa3-000000@email.amazonses.com>",
     "<20261016054328.47959304.560057@sailthru.com>",
     "<20261016.105125.81c2495f@mta7>",
@@ -539,22 +536,31 @@
     "<B7.ED.48872.A78FA1B6@i-0c170866c91bb0146.mta1vrest.sd.prd.sparkpost>",
     "<vqjQc2XdSYS5mg_W7QGUcw@geopod-ismtpd-11>",
     "<F9qEbIr_SCS6bQVJFQ7Tcw@geopod-ismtpd-115>",
-    "<8F.9F.28303.3C53C1B6@i-0f082b27cea9eedc8.mta1vrest.sd.prd.sparkpost>"
+    "<8F.9F.28303.3C53C1B6@i-0f082b27cea9eedc8.mta1vrest.sd.prd.sparkpost>",
+    "<20261213085918.48887315.668102@sailthru.com>",
+    "<010001a26fb43319-879f8e2d-77ba-428f-b746-79335813e4ad-000000@email.amazonses.com>",
+    "<20261213180035.48890157.245088@sailthru.com>"
   ],
   "close_headlines": {
-    "date": "2026-12-11",
+    "date": "2026-12-13",
     "items": [
-      "Tech leads rebound after Thursday's selloff; airlines surge on oil crash",
-      "Oil crashes to four-month low on Iran peace hopes",
-      "Yields edge lower; credit spreads widen",
-      "Fed raised rates Wednesday; market still digesting hawkish outlook",
-      "Artiva and Pinnacle announce merger with $190M private placement",
-      "American Ocean Minerals completes merger with Odyssey Marine",
-      "House passes resolution to restrict Iran military action; Senate nears shutdown-averting vote",
-      "Netanyahu out; Eisenkot becomes Israeli PM",
-      "Nvidia to retain ownership of AI systems sold to cloud providers",
-      "U.S. weighs 'soft nationalization' of frontier AI",
-      "OpenAI eyes H1 2027 IPO, using Anthropic as comparable"
+      "Tech rallies, airlines surge as oil drops 6% to four-month low",
+      "Hogan Lovells Cadwalader to merge with Cahill, creating $4.5B law firm giant",
+      "Gundlach warns of credit deterioration as Fed points to more rate hikes",
+      "Retail sales growth hits 18-month low despite holiday season",
+      "November PPI forecast to show first monthly decline",
+      "Fed expected to raise rates 25 basis points this week",
+      "Trump demands 'lowest interest rates' ahead of Fed meeting",
+      "Rate hikes flatten yield curve again, raising recession flags",
+      "Democrats secure 260-175 House majority after Louisiana runoffs",
+      "Testy Trump-Zelensky call on holiday ceasefire",
+      "Warren proposes restricting China's AI chip access via export controls",
+      "Anthropic's rise raises 'unicompany' concerns",
+      "Xi warns of AI bubble risks as US-China talks stall",
+      "Samsung considers $226M investment in Korean AI chip startup Rebellions",
+      "OpenAI revenue growth reportedly slowing",
+      "SEC charges 26 people and 8 entities in cross-border fraud crackdown",
+      "SEC charges Uncle Nearest whiskey founders with inflating revenue to attract investors"
     ]
   }
 }
