@@ -218,7 +218,7 @@ def fetch_rss(feed_key, max_items=8, max_age_hours=30):
     if not url:
         return []
     try:
-        req = urllib.request.Request(url, headers=HEADERS)
+        req = urllib.request.Request(url, headers=SEC_HEADERS if feed_key.startswith("sec_") else HEADERS)
         with urllib.request.urlopen(req, timeout=12) as r:
             raw = r.read()
         root    = ET.fromstring(raw)
@@ -1109,6 +1109,8 @@ RSS_FEEDS = {
     "fed_speeches":    "https://www.federalreserve.gov/feeds/speeches.xml",
     "ftc_competition": "https://www.ftc.gov/feeds/press-release-competition.xml",
     "doj_news":        "https://www.justice.gov/feeds/opa/justice-news.xml",
+    "sec_press":       "https://www.sec.gov/news/pressreleases.rss",
+    "sec_litigation":  "https://www.sec.gov/rss/litigation/litreleases.xml",
     "gnw_ma":          "https://www.globenewswire.com/RssFeed/subjectcode/27-Mergers%20And%20Acquisitions/feedTitle/GlobeNewswire%20-%20Mergers%20And%20Acquisitions",
 }
 
@@ -1120,8 +1122,59 @@ SOURCE_NAMES = {
     "venturebeat": "VentureBeat", "wired_ai": "Wired", "axios": "Axios", "techcrunch_ma": "TechCrunch",
     "techcrunch_fund": "TechCrunch", "crunchbase_news": "Crunchbase", "prn_ma": "PR Newswire",
     "gnw_ma": "GlobeNewswire", "fed_press": "Federal Reserve", "fed_speeches": "Federal Reserve",
-    "ftc_competition": "FTC", "doj_news": "DOJ",
+    "ftc_competition": "FTC", "doj_news": "DOJ", "sec_press": "SEC", "sec_litigation": "SEC litigation release",
 }
+
+
+# Harvard Law School Forum on Corporate Governance: law-firm memos and academic pieces.
+# Kept: M&A, PE, Delaware/deal litigation, board oversight, securities and enforcement.
+# Skipped: SEC comment-letter floods and the weekly roundup.
+HLS_FEED = "https://corpgov.law.harvard.edu/feed/"
+HLS_KEEP = re.compile(r"merger|acquisition|M&A|private equity|delaware|chancery|litigation|derivative|fiduciary|"
+                      r"board oversight|board independence|caremark|activis|securities|enforcement|fraud|restructur|"
+                      r"bankrupt|controlling|controller|takeover|succession|NVIDIA", re.I)
+HLS_SKIP = re.compile(r"comment from|weekly roundup", re.I)
+
+def fetch_hls(hours=30, pages=1):
+    out, cutoff = [], datetime.now(timezone.utc) - timedelta(hours=hours)
+    for p in range(1, pages + 1):
+        url = HLS_FEED + (f"?paged={p}" if p > 1 else "")
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=15) as r:
+                root = ET.fromstring(r.read())
+        except Exception as ex:
+            print(f"    [HLS] page {p}: {ex}")
+            break
+        older = False
+        for it in root.findall(".//item"):
+            title = (it.findtext("title") or "").strip()
+            cats = [c.text or "" for c in it.findall("category")]
+            try:
+                dt = email.utils.parsedate_to_datetime(it.findtext("pubDate") or "")
+            except Exception:
+                continue
+            if dt < cutoff:
+                older = True
+                continue
+            if not title or HLS_SKIP.search(title) or not HLS_KEEP.search(title + " " + " ".join(cats)) \
+                    or any(p["title"] == title for p in out):
+                continue
+            out.append({"title": title, "description": strip_html(it.findtext("description") or "")[:300],
+                        "link": (it.findtext("link") or "").split("?")[0], "categories": cats[:6],
+                        "published": dt.strftime("%a %b %d")})
+        if older:
+            break
+    print(f"    [HLS] {len(out)} posts")
+    return out
+
+def fmt_hls(posts):
+    if not posts:
+        return "None."
+    return "\n".join(f"• {p['title']} ({p['published']}; tags: {', '.join(p['categories'])}) | {p['description'][:220]} | {p['link']}" for p in posts)
+
+DISPUTE_WORDS = re.compile(r"fraud|securities|insider trading|embezzl|brib|FCPA|money laundering|kickback|accounting|"
+                           r"ponzi|misappropriat|disgorge|penalt|settle|charge|sanctions evasion|false claims", re.I)
 
 
 # ══════════════════════════════════════════════════════════════════════════
@@ -1140,14 +1193,15 @@ NEWSLETTER_NAMES = [   # sender fragment -> display name
     ("thedailypeel", "The Daily Peel"), ("shortsqueez", "Short Squeez"), ("bloomberg", "Money Stuff (Matt Levine)"), ("ethmos", "Ethmos (AI summary)"),
     ("thewallstreetrollup", "The Wall Street Rollup"), ("wso-weekly", "WSO Weekly"), ("aswathdamodaran", "Aswath Damodaran"),
     ("paripassu", "Pari Passu"), ("illiquidinsights", "Illiquid Insights"), ("gs.com", "Goldman Sachs Briefings"),
-    ("stls.frb.org", "FRED (St. Louis Fed)"), ("linkedin", "LinkedIn News"), ("axios", "Axios"),
+    ("stls.frb.org", "FRED (St. Louis Fed)"), ("linkedin", "LinkedIn News"), ("davidlat", "Original Jurisdiction (David Lat)"),
+    ("axios", "Axios"),
 ]
 
 def newsletter_name(sender):
     return next((name for frag, name in NEWSLETTER_NAMES if frag in sender), sender)
 
-WEEKLY_ALSO = ("2028@axios", "ai.plus@axios", "aiplus@axios")   # daily sources also fed into the weekly
-DEEP_SOURCES = ("ethmos", "aswathdamodaran", "paripassu", "illiquidinsights", "gs.com", "wso-weekly", "stls.frb.org")
+WEEKLY_ALSO = ("2028@axios", "ai.plus@axios", "aiplus@axios", "davidlat")   # daily sources also fed into the weekly
+DEEP_SOURCES = ("ethmos", "aswathdamodaran", "paripassu", "illiquidinsights", "gs.com", "stls.frb.org")
 
 def _decode(h):
     try:
@@ -1216,8 +1270,9 @@ def fetch_newsletters(hours, seen_ids, max_emails=60, reread=()):
 NEWSLETTER_EXTRACT_PROMPT = """You extract the most important content from one financial newsletter for a personal brief. Return JSON only, no other text.
 
 If it is a NEWS newsletter (market recap, deals roundup, daily briefing), return:
-{"type": "news", "items": [{"headline": "short", "detail": "1-3 sentences with the key numbers and the stated reason or cause", "section": "markets|macro|investing|high_finance|political|tech_ai|earnings", "impact": 1-5, "original_source": "the outlet the newsletter credits for this item (e.g. Reuters, Bloomberg, WSJ, CNBC, a company press release), or empty string if none is named"}]}
-Include only items with real market, economic, deal, or policy significance (impact 3+), up to 10. Impact guide: 5 = moves major indexes or a $10B+ deal or a Fed/policy shift; 4 = large-cap stock moving 5%+, $1B+ deal, major data surprise; 3 = notable but narrower. Skip ads, sponsored content, memes, job postings, and trivia.
+{"type": "news", "items": [{"headline": "short", "detail": "1-3 sentences with the key numbers and the stated reason or cause", "section": "markets|finance_ma|economics|policy|politics|tech_ai|law_disputes|earnings", "impact": 1-5, "original_source": "the outlet the newsletter credits for this item (e.g. Reuters, Bloomberg, WSJ, CNBC, a company press release), or empty string if none is named"}]}
+Include only items with real market, economic, deal, policy, AI, or legal significance (impact 3+), up to 10. Impact guide: 5 = moves major indexes or a $10B+ deal or a Fed/policy shift; 4 = large-cap stock moving 5%+, $1B+ deal, major data surprise, major court ruling, $1B+ settlement or verdict, major SEC/DOJ enforcement action, BigLaw merger; 3 = notable but narrower.
+Sections: finance_ma = deals, PE, banking, restructurings, investing; economics = data and the real economy; policy = the Fed, rates, fiscal policy, taxes, tariffs, financial regulation; politics = elections, Congress, the administration, geopolitics; law_disputes = enforcement, fraud, lawsuits, deal litigation, bankruptcy disputes, and the business of law firms. Skip ads, sponsored content, memes, job postings, and trivia.
 
 If it is an ANALYSIS piece (an essay or deep dive making an argument), return:
 {"type": "analysis", "title": "piece title", "author": "author or publication", "thesis": "the core argument in 2-3 sentences", "evidence": ["key data points or reasoning, up to 5"], "implications": "what it means if right, 1-2 sentences"}
@@ -1226,7 +1281,7 @@ Keep exact numbers as written. Never add facts that are not in the newsletter.""
 
 def _call_newsletter_model(text):
     for model in NEWSLETTER_MODELS:
-        payload = {"model": model, "max_tokens": 2000, "system": NEWSLETTER_EXTRACT_PROMPT,
+        payload = {"model": model, "max_tokens": 3000, "system": NEWSLETTER_EXTRACT_PROMPT,
                    "messages": [{"role": "user", "content": text}]}
         for attempt, delay in enumerate([10, 30, 0]):
             try:
@@ -1241,8 +1296,15 @@ def _call_newsletter_model(text):
                 raise
     raise RuntimeError("no newsletter model available")
 
+PRIORITY_NOTES = {
+    "ai.plus@axios": "PRIORITY SOURCE: Axios AI+ is the reader's main AI source. Include up to 15 items, every AI item of impact 2+, with full detail.",
+    "aiplus@axios":  "PRIORITY SOURCE: Axios AI+ is the reader's main AI source. Include up to 15 items, every AI item of impact 2+, with full detail.",
+    "davidlat":      "LEGAL SOURCE: tag items law_disputes. Include law-firm business news (mergers, hiring, pay, practice trends) and major cases at impact 2+.",
+}
+
 def extract_newsletter(nl):
-    header = f"From: {nl['sender']}\nSubject: {nl['subject']}\nSent: {nl['sent']}\n\n"
+    note = next((n for k, n in PRIORITY_NOTES.items() if k in nl["sender"]), "")
+    header = (note + "\n\n" if note else "") + f"From: {nl['sender']}\nSubject: {nl['subject']}\nSent: {nl['sent']}\n\n"
     try:
         result = parse_json(_call_newsletter_model(header + nl["text"]))
     except Exception as ex:
@@ -1314,6 +1376,11 @@ def _news_block(hours):
         "policy":  fetch_rss_multi(["politico", "npr_politics", "bbc_world", "guardian_world"], 6, hours)
                    + gnews_top("world", 8) + gnews_top("nation", 8)
                    + fetch_gdelt("(missile OR airstrike OR sanctions OR ceasefire OR invasion OR tariffs)", f"{hours}h" if hours <= 72 else "7d"),
+        "disputes": fetch_rss("sec_litigation", 20 if hours > 72 else 10, max(hours, 30))
+                   + [a for a in fetch_rss("sec_press", 30, max(hours, 30)) if DISPUTE_WORDS.search(a["title"] + " " + a["description"])]
+                   + [a for a in fetch_rss("doj_news", 50, max(hours, 30)) if DISPUTE_WORDS.search(a["title"] + " " + a["description"])]
+                   + gnews_search("\"class action\" OR \"Court of Chancery\" OR verdict OR \"securities fraud\" OR \"shareholder lawsuit\"", 10),
+        "hls":     fetch_hls(max(hours, 30), pages=3 if hours > 72 else 1),
     }
 
 def gather(edition, state):
@@ -1421,21 +1488,23 @@ def parse_json(raw):
 
 SYSTEM_PROMPT = """You write "The Compiled Brief," a personal digest for Konner Greer, a Finance & Fintech student at the University of Utah. It compiles his newsletter subscriptions and news feeds into one email so he never has to read them separately.
 
-PURPOSE: keep him informed and curious about markets, the economy, investing, high finance (M&A, PE, banking), politics, and tech/AI. This is not recruiting prep. Daily editions inform; the weekly edition helps him understand themes and form his own views.
+PURPOSE: keep him informed and curious about markets, finance and M&A, economics, monetary and fiscal policy, politics, AI, and law. This is not recruiting prep. Daily editions inform; the weekly edition helps him understand themes and form his own views. This summer he works in a Disputes, Claims & Investigations (DCI) advisory role, and he is curious about law school, so the Law & Disputes section should help him understand how the legal world works (litigation vs transactional work, M&A and PE law, BigLaw) and the kinds of matters a DCI team works on (fraud and forensic accounting, securities and shareholder litigation, damages, bankruptcy disputes, regulatory investigations).
 
 READER LEVEL: intro finance. He knows basics like what P/E and EBITDA stand for, but not market mechanics or deal jargon. Every time a technical term appears, explain it briefly in plain English in the same sentence, every time, not just the first time. Calibration examples:
 - "S&P futures are up 0.31% (futures trade before the open, so this points to stocks opening about 0.3% higher)."
 - "The price is about 9.3x EBITDA, meaning the buyer pays roughly $9.30 for every $1 of the company's annual operating profit."
 - "Yields rose 10 basis points (0.10 percentage points)."
+- "Shareholders filed a derivative suit (a lawsuit brought on the company's behalf against its own directors)."
 Explanations are one clause, never a paragraph. Niche jargon (DIP financing, term premium, squeeze-out) is simply translated into plain words without teaching it.
 
 SELECTION (impact thresholds): include an item only if it clears at least one bar:
 - Markets: a major index moves 1%+, a $100B+ company moves 4%+, any $10B+ company moves 8%+, or a big move in yields (10+ bps), oil (3%+), gold (2%+), or the dollar.
-- Macro: Fed decisions, minutes, and Chair or key-official remarks; major data (jobs, CPI, PCE, GDP, retail sales, sentiment) especially when it surprises; meaningful changes in rate expectations.
-- Investing: notable shifts in valuations, flows, positioning, or a well-argued call from a credible source.
-- High finance: M&A, buyouts, IPOs, or financings of $1B+; major PE/bank news; notable restructurings.
-- Political: policy, sanctions, trade, elections, or geopolitical events that move markets or the economy.
-- Tech/AI: frontier AI labs, big tech, chips, data centers, and major funding ($500M+).
+- Finance & M&A: M&A, buyouts, IPOs, or financings of $1B+; major PE/bank news; notable restructurings; notable shifts in valuations, flows, or positioning, or a well-argued investing call from a credible source.
+- Economics: major data (jobs, CPI, PCE, GDP, retail sales, sentiment, housing) especially when it surprises, and real-economy trends.
+- Policy (monetary and fiscal): Fed decisions, minutes, and Chair or key-official remarks; changes in rate expectations; budgets, taxes, deficits, Treasury issuance, tariffs, and financial regulation.
+- Politics: elections, Congress, the administration, sanctions, and geopolitics that matter for markets, the economy, or business. Axios is a core source here.
+- AI & Tech: Axios AI+ is the primary source and leads this section. Cover its major items first, in plain English, then fill gaps from other sources: frontier AI labs, big tech, chips, data centers, AI policy, and major funding ($500M+).
+- Law & Disputes: SEC and DOJ enforcement (fraud, insider trading, accounting misconduct, bribery), securities class actions and shareholder suits, Delaware Chancery and deal litigation, bankruptcy disputes, major verdicts, settlements, and damages awards, and the business of law (law firm mergers, practice trends). Use the "why" to note the financial or investigative angle when there is one (how damages are measured, what forensic accountants would examine, what the case shows about how the law works).
 A high-impact story reported by only one newsletter still belongs. If a section has nothing that clears the bar, return an empty list. Never pad.
 
 SOURCES: every item gets a "sources" field naming where it came from: the newsletter name(s) (e.g. "Exec Sum, Axios Pro Rata") and the original outlet when known (e.g. "originally Reuters"), or the feed outlet shown in brackets (CNBC, Bloomberg, FT...), "SEC filing" for EDGAR, "company press release", or "web search: outlet". Format: "Exec Sum, Axios Pro Rata · originally Reuters". Never invent a source.
@@ -1454,11 +1523,12 @@ ITEM_SCHEMA = """{"headline": "short, specific headline", "summary": "1-3 senten
 
 SECTIONS_SCHEMA = f"""{{
     "markets": [{ITEM_SCHEMA}],
-    "macro": [{ITEM_SCHEMA}],
-    "investing": [{ITEM_SCHEMA}],
-    "high_finance": [{ITEM_SCHEMA}],
-    "political": [{ITEM_SCHEMA}],
-    "tech_ai": [{ITEM_SCHEMA}]
+    "finance_ma": [{ITEM_SCHEMA}],
+    "economics": [{ITEM_SCHEMA}],
+    "policy": [{ITEM_SCHEMA}],
+    "politics": [{ITEM_SCHEMA}],
+    "tech_ai": [{ITEM_SCHEMA}],
+    "law_disputes": [{ITEM_SCHEMA}]
   }}"""
 
 def _common_blocks(d):
@@ -1503,7 +1573,13 @@ Treat these as high-quality, curated sources. Include an item if its impact is h
 {chr(10).join(d['fedreg']) or 'None.'}
 
 === POLITICS / WORLD / GEOPOLITICS NEWS ===
-{fmt_articles(d['policy'], 30)}"""
+{fmt_articles(d['policy'], 30)}
+
+=== LAW & DISPUTES: SEC ENFORCEMENT + LITIGATION RELEASES, DOJ FRAUD/SECURITIES CASES, MAJOR LAWSUITS ===
+{fmt_articles(d['disputes'], 30)}
+
+=== HARVARD LAW SCHOOL FORUM ON CORPORATE GOVERNANCE (law-firm memos and academic analysis; URL at the end of each line) ===
+{fmt_hls(d['hls'])}"""
 
 def build_prompt(d):
     ed = d["edition"]
@@ -1514,7 +1590,7 @@ FOCUS: overnight and today. Do NOT recap yesterday's session; last night's close
 Last night's close edition covered these headlines (skip unless there is a material update, then say what changed):
 {chr(10).join('• ' + h for h in d.get('close_headlines', [])) or 'None recorded.'}
 
-LENGTH: about 600-800 words total (a 5-minute read). Fewer items on quiet days.
+LENGTH: about 700-1,000 words total (a 5-7 minute read). Fewer items on quiet days. law_disputes: 0-3 items.
 
 === FUTURES (latest; "as of" shows the date of the last trade) ===
 {fmt_quotes(d['futures'])}
@@ -1548,7 +1624,7 @@ earnings_today: include every company in the earnings list above (major companie
 FOCUS: what happened today. This morning's edition already covered these headlines; do NOT repeat them unless there is a material update (then say what changed):
 {chr(10).join('• ' + h for h in d['morning_headlines']) or 'None recorded.'}
 
-LENGTH: about 400-700 words (a 2-4 minute read); up to 1,000 on heavy days (big earnings, Fed decisions). Fewer items on quiet days.
+LENGTH: about 500-800 words (a 3-5 minute read); up to 1,100 on heavy days (big earnings, Fed decisions). Fewer items on quiet days. law_disputes: 0-3 items.
 
 === TODAY'S CLOSE (authoritative) ===
 {fmt_quotes(d['quotes'])}
@@ -1575,9 +1651,9 @@ Return JSON with exactly these keys:
   "earnings_results": [{{"ticker": "TICKER", "company": "Name", "result": "beat or miss on EPS and revenue vs estimates, with numbers, plus any guidance change", "company_says": "management's explanation for the results, attributed (e.g. 'Delta says fuel costs rose 60%...'), from the press release or newsletters", "reaction": "stock move, including after hours if known", "pushback": "where analysts, newsletters, or the stock reaction suggest a different story than management's, or empty string", "sources": "SEC filing · newsletter(s)"}}]
 }}
 movers: up to 3 gainers and 3 losers that matter (large caps or big news), verified. earnings_results: every major company that reported today; use web search for after-close results if needed. Markets section covers the session recap (indexes, sectors, yields, oil) and why."""
-    return f"""Today is {d['date']}. Write the WEEKLY EDITION of The Compiled Brief (Saturday). This is the sit-down read: 10-15 minutes, about 2,000-2,500 words. Its job is to help Konner understand the week's underlying themes and form his own views, not to list news.
+    return f"""Today is {d['date']}. Write the WEEKLY EDITION of The Compiled Brief (Saturday). This is the thorough sit-down read: 20-25 minutes, about 3,500-4,500 words. Be detailed: explain the why behind each story, connect stories across sections, and include the numbers. Its job is to help Konner understand the week's underlying themes and form his own views, not just list news.
 
-The deep-analysis pieces in the NEWSLETTER HIGHLIGHTS (marked ANALYSIS: Damodaran, Matt Levine's Money Stuff, Goldman Sachs Briefings, Illiquid Insights, Pari Passu, WSO, and others) are the core of this edition. Build the themes around them, connect them to the week's news, and note where writers agree or disagree. Ethmos items are AI-generated summaries of podcasts and research: use them for ideas and leads, but do not rely on a figure or quote from Ethmos unless another source confirms it, and label it "per Ethmos" when used.
+The deep-analysis pieces in the NEWSLETTER HIGHLIGHTS (marked ANALYSIS: Damodaran, Matt Levine's Money Stuff, Goldman Sachs Briefings, Illiquid Insights, Pari Passu, and others), plus the Harvard Law School Forum posts and Original Jurisdiction, are the core of this edition. Build the themes around them, connect them to the week's news, and note where writers agree or disagree. Ethmos items are AI-generated summaries of podcasts and research: use them for ideas and leads, but do not rely on a figure or quote from Ethmos unless another source confirms it, and label it "per Ethmos" when used.
 
 === WEEKLY PERFORMANCE (authoritative, 5-session change) ===
 {fmt_quotes(d['quotes'])}
@@ -1597,20 +1673,22 @@ Return JSON with exactly these keys:
 {{
   "opening": "2-3 sentences: the story of the week",
   "week_in_markets": ["4-6 bullets: what drove stocks, rates, oil, and the dollar this week, terms explained"],
-  "themes": [{{"title": "theme title", "what_writers_argue": "3-5 sentences: the theses and evidence from the analysis pieces and news, naming who argues what", "what_it_could_mean": "2-4 sentences: second-order effects on rates, sectors, deals, and policy", "counterpoint": "2-3 sentences: the strongest case against", "what_to_watch": "1-2 sentences: specific signals or data that would confirm or break it", "concepts": "plain-English explanation of the 1-2 concepts central to this theme, or empty string", "sources": "writers and newsletters drawn on"}}],
-  "reading_list": [{{"title": "piece title", "author": "author or newsletter", "why_read": "1 sentence: why it is worth reading in full"}}],
-  "top_stories": [{ITEM_SCHEMA}],
+  "themes": [{{"title": "theme title", "what_writers_argue": "4-6 sentences: the theses and evidence from the analysis pieces and news, naming who argues what", "what_it_could_mean": "3-5 sentences: second-order effects on rates, sectors, deals, policy, and law", "counterpoint": "2-3 sentences: the strongest case against", "what_to_watch": "1-2 sentences: specific signals or data that would confirm or break it", "concepts": "plain-English explanation of the 1-3 concepts central to this theme, or empty string", "sources": "writers and newsletters drawn on"}}],
+  "sections": {SECTIONS_SCHEMA},
+  "dci_corner": [{{"case": "short case or matter name", "what_happened": "2-3 sentences with the key facts and numbers", "dci_angle": "2-4 sentences: what a disputes and investigations team would analyze here (damages, forensic accounting, tracing funds, valuation or contract disputes, regulatory exposure), concepts explained in plain English", "sources": "where it came from"}}],
+  "reading_list": [{{"title": "piece title", "author": "author or publication", "why_read": "1 sentence: why it is worth reading in full", "link": "URL if one is given in the HLS block, else empty string"}}],
   "week_ahead": [{{"item": "short title", "why": "1 sentence"}}]
 }}
-themes: 2-4, built from the strongest analysis pieces. reading_list: only analysis pieces from the newsletters, 0-4. top_stories: the 4-6 most important news items of the week not already covered in a theme. week_ahead: 3-6 important events next week, including major earnings from the list."""
+themes: 3-5, built from the strongest analysis pieces. sections: the week's most important stories in each section, 2-5 per section with fuller summaries than the daily editions, not repeating theme content; skip "markets" (week_in_markets covers it); law_disputes should use the SEC/DOJ/litigation block, the HLS Forum, and Original Jurisdiction. dci_corner: 2-3 of the week's fraud, investigation, litigation, or damages matters that best show how DCI work happens. reading_list: the best analysis pieces from the newsletters plus the 1-3 most worthwhile HLS Forum posts (M&A, PE, Delaware, board oversight), 3-7 total. week_ahead: 3-6 important events next week, including major earnings from the list."""
 
 def generate(d):
-    raw = call_claude(SYSTEM_PROMPT, build_prompt(d), search_uses=WEB_SEARCH_USES[d["edition"]])
+    tokens = 24000 if d["edition"] == "weekly" else 16000
+    raw = call_claude(SYSTEM_PROMPT, build_prompt(d), max_tokens=tokens, search_uses=WEB_SEARCH_USES[d["edition"]])
     try:
         return parse_json(raw)
     except Exception as ex:
         print(f"  JSON parse failed ({ex}); retrying once without web search...")
-        raw = call_claude(SYSTEM_PROMPT, build_prompt(d) + "\n\nReturn ONLY the JSON object.", search_uses=0)
+        raw = call_claude(SYSTEM_PROMPT, build_prompt(d) + "\n\nReturn ONLY the JSON object.", max_tokens=tokens, search_uses=0)
         return parse_json(raw)
 
 # ══ EMAIL TEMPLATE ══
@@ -1812,15 +1890,22 @@ def item_cards(items):
         html += f'<div class="bcard"><div class="bcard-hed">{e(it.get("headline",""))}</div>{body}{src_line(it.get("sources"))}</div>'
     return html
 
-SECTION_ORDER = [("markets", "Markets", "navy"), ("macro", "Macro & Economy", "green"), ("investing", "Investing", "teal"),
-                 ("high_finance", "High Finance", "copper"), ("political", "Political & Geopolitics", "red"), ("tech_ai", "Tech & AI", "purple")]
+SECTION_ORDER = [("markets", "Markets", "navy"), ("finance_ma", "Finance & M&A", "copper"), ("economics", "Economics", "green"),
+                 ("policy", "Policy: Monetary & Fiscal", "teal"), ("politics", "Politics", "red"), ("tech_ai", "AI & Tech", "purple"),
+                 ("law_disputes", "Law & Disputes", "slate")]
 
-def six_sections(secs, extra_markets=""):
+def six_sections(secs, extra_markets="", skip=()):
     html = ""
     for key, label, color in SECTION_ORDER:
+        if key in skip:
+            continue
         body = (extra_markets if key == "markets" else "") + item_cards((secs or {}).get(key))
         html += section(label, color, label, body)
     return html
+
+def item_cards_section_fallback(brief):
+    """Older weekly output used top_stories; keep rendering it if present."""
+    return section("Top Stories", "slate", "What Else Mattered", item_cards(brief.get("top_stories"))) if brief.get("top_stories") else ""
 
 def earnings_cards(items, results=False):
     html = ""
@@ -1843,8 +1928,13 @@ def theme_cards(items):
         html += f'<div class="bcard"><div class="bcard-hed">{e(t.get("title",""))}</div><ul class="blist">{body}</ul>{src_line(t.get("sources"))}</div>'
     return html
 
+def _title_link(r):
+    t = f'<strong>{e(r.get("title",""))}</strong>'
+    link = r.get("link") or ""
+    return f'<a href="{e(link)}" style="color:#003087">{t}</a>' if link.startswith("http") else t
+
 def reading_list(items):
-    rows = "".join(f'<li><strong>{e(r.get("title",""))}</strong> ({e(r.get("author",""))}): {e(r.get("why_read",""))}</li>' for r in items or [])
+    rows = "".join(f'<li>{_title_link(r)} ({e(r.get("author",""))}): {e(r.get("why_read",""))}</li>' for r in items or [])
     return f'<ul class="blist">{rows}</ul>' if rows else ""
 
 def stale_note(quotes, label):
@@ -1853,6 +1943,13 @@ def stale_note(quotes, label):
     if dates and today not in dates:
         return f'<div class="dash-note"><strong>Note:</strong> {e(label)} as of {e(max(dates))}; markets have not traded since.</div>'
     return ""
+
+def dci_cards(items):
+    html = ""
+    for c in items or []:
+        body = li("What happened", c.get("what_happened")) + li("The DCI angle", c.get("dci_angle"))
+        html += f'<div class="bcard"><div class="bcard-hed">{e(c.get("case",""))}</div><ul class="blist">{body}</ul>{src_line(c.get("sources"))}</div>'
+    return html
 
 def mover_list(items):
     rows = "".join(f'<li><strong>{e(m.get("name",""))} {e(m.get("change",""))}:</strong> {e(m.get("reason",""))}</li>' for m in items or [])
@@ -1946,8 +2043,10 @@ def render(brief, d):
                     tiles(d["quotes"], ["^GSPC", "^IXIC", "^DJI", "^RUT", "^VIX", "^TNX", "BZ=F", "GC=F", "DX-Y.NYB", "BTC-USD"])
                     + render_bullets(brief.get("week_in_markets")))
             + section("Themes", "copper", "Understanding the Week", theme_cards(brief.get("themes")))
+            + six_sections(brief.get("sections"), skip=("markets",))
+            + item_cards_section_fallback(brief)
+            + section("DCI Corner", "indigo", "Disputes & Investigations in Practice", dci_cards(brief.get("dci_corner")))
             + section("Reading List", "teal", "Worth Reading in Full", reading_list(brief.get("reading_list")))
-            + section("Top Stories", "slate", "What Else Mattered", item_cards(brief.get("top_stories")))
             + section("Week Ahead", "charcoal", "What's Next", watch_list(brief.get("week_ahead")), last=True))
     mon = NOW - timedelta(days=NOW.weekday())
     lead = [brief["opening"]] if brief.get("opening") else []
