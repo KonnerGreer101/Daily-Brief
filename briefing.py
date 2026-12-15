@@ -1193,7 +1193,7 @@ NEWSLETTER_NAMES = [   # sender fragment -> display name
     ("thedailypeel", "The Daily Peel"), ("shortsqueez", "Short Squeez"), ("bloomberg", "Money Stuff (Matt Levine)"), ("ethmos", "Ethmos (AI summary)"),
     ("thewallstreetrollup", "The Wall Street Rollup"), ("wso-weekly", "WSO Weekly"), ("aswathdamodaran", "Aswath Damodaran"),
     ("paripassu", "Pari Passu"), ("illiquidinsights", "Illiquid Insights"), ("gs.com", "Goldman Sachs Briefings"),
-    ("stls.frb.org", "FRED (St. Louis Fed)"), ("linkedin", "LinkedIn News"), ("davidlat", "Original Jurisdiction (David Lat)"),
+    ("stls.frb.org", "FRED (St. Louis Fed)"), ("linkedin", "LinkedIn News"), ("davidlat", "Original Jurisdiction (David Lat)"), ("econvitals", "Econvitals"),
     ("axios", "Axios"),
 ]
 
@@ -1201,7 +1201,7 @@ def newsletter_name(sender):
     return next((name for frag, name in NEWSLETTER_NAMES if frag in sender), sender)
 
 WEEKLY_ALSO = ("2028@axios", "ai.plus@axios", "aiplus@axios", "davidlat")   # daily sources also fed into the weekly
-DEEP_SOURCES = ("ethmos", "aswathdamodaran", "paripassu", "illiquidinsights", "gs.com", "stls.frb.org")
+DEEP_SOURCES = ("ethmos", "aswathdamodaran", "paripassu", "illiquidinsights", "gs.com", "stls.frb.org", "econvitals")
 
 def _decode(h):
     try:
