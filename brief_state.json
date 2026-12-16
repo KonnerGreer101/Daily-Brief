@@ -19,38 +19,36 @@
     "eia:Natural gas storage (Bcf)": "2026-12-04"
   },
   "sent": {
-    "morning": "2026-12-15",
+    "morning": "2026-12-16",
     "close": "2026-12-15",
     "weekly": "2026-12-12"
   },
   "morning_headlines": {
-    "2026-12-15": [
-      "Futures surge as Oracle rally and G20 trade deals boost sentiment",
-      "Bank stocks in bear market as cyberattacks and rate fears mount",
-      "AstraZeneca to buy Rhythm Pharmaceuticals for up to $11.2B",
-      "Anthropic lockup expires today: up to 303 million shares eligible for sale",
-      "Destiny USA mall bond wipeout highlights credit-rating risk",
-      "China's November data disappoint as investment slump continues",
-      "Defense contractor revenues hit record $766 billion",
-      "St. Louis Fed's Musalem calls for more rate hikes",
-      "OpenAI pitches new federal and global AI agencies to Washington",
-      "US and India sign interim trade deal at G20, targeting $500B by 2030",
-      "Vietnam agrees to scrap tariffs on nearly all US goods",
-      "Oracle beats estimates as cloud revenue jumps 80%",
-      "OpenAI's Skydive lets users control a Mac entirely by voice",
-      "Senators push to halt Nvidia AI chip sales to China and Southeast Asia",
-      "SEC charges twice-convicted fraudster in $38M Ponzi-like scheme",
-      "SEC charges Celsius and founder Alex Mashinsky with fraud"
+    "2026-12-16": [
+      "Oracle beats, signing $42B in AI infrastructure deals with Google and Meta",
+      "Chip stocks lead pre-market rebound after brutal selloff",
+      "AstraZeneca to buy Rhythm Pharmaceuticals for $11.2B",
+      "Quality Group buys Kardashian's Lemme supplement brand for $1B",
+      "CVR Energy completes $4.2B refinery acquisition from Marathon",
+      "Trimble sells transportation unit to Advent-led consortium for $2.2B",
+      "November retail sales due today, expected to show solid holiday spending",
+      "Employers cut holiday bonuses as labor market cools",
+      "China 10-year yield falls below 1.5% to record low",
+      "NY Fed's Williams signals more rate hikes likely in 2027",
+      "Fed finalizes bank capital rules over rare dissent",
+      "House passes college sports overhaul 218-205",
+      "Grand jury declines to indict former FBI director Comey",
+      "Trump pollster: GOP should embrace enhanced ACA subsidies",
+      "Sen. Warner plans 60-day AI sprint as incoming Intel chair",
+      "Four state AGs sue OpenAI, Anthropic, Google, Meta to halt AI development",
+      "Nvidia gives Amazon up to one year to pay for AI chips",
+      "U.S. AI lead over China widens; distillation crackdown could extend gap",
+      "Wall Street banks settle municipal bond rate-rigging suit for $400M+",
+      "Principal Financial faces three class actions over 401(k) outage"
     ]
   },
-  "last_run": "2026-12-16T09:59:50+00:00",
+  "last_run": "2026-12-16T12:33:24+00:00",
   "newsletter_seen": [
-    "<20261019150055.47990545.424750@sailthru.com>",
-    "<20261019170407.47991921.438541@sailthru.com>",
-    "<20261019212931.47993161.427274@sailthru.com>",
-    "<ciKQ8hA6SlOnmlSH4MtCmg@geopod-ismtpd-108>",
-    "<010001a158a59724-591926a1-0c70-4f80-8683-8bc8c06105e4-000000@email.amazonses.com>",
-    "<20261020055930.47993820.575054@sailthru.com>",
     "<20261020.105113.25f240aa@mta16>",
     "<COPnObbVSRmsrApGJsGpRQ@geopod-ismtpd-82>",
     "<20261020072907.48008965.578652@sailthru.com>",
@@ -544,7 +542,13 @@
     "<20261215120239.48927957.401510@sailthru.com>",
     "<77.E4.30760.BA5912B6@i-05dbdc261da484162.mta1vrest.sd.prd.sparkpost>",
     "<1681347602.4180628.1797365562354@lva2-app66587.prod.linkedin.com>",
-    "<20261215203401.3.a19a10c3c55f9deb@mg-d1.substack.com>"
+    "<20261215203401.3.a19a10c3c55f9deb@mg-d1.substack.com>",
+    "<20261216.093301.951ab549@mta31>",
+    "<20261216053754.48935292.661021@sailthru.com>",
+    "<20261216.114106.c8228b0c@mta15>",
+    "<20261216.115123.31093871@mta10>",
+    "<z9XKf9_gQmSDj_NUZkatyA@geopod-ismtpd-92>",
+    "<20261216072838.48937470.581283@sailthru.com>"
   ],
   "close_headlines": {
     "date": "2026-12-15",
