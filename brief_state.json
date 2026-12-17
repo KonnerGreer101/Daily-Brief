@@ -19,40 +19,35 @@
     "eia:Natural gas storage (Bcf)": "2026-12-04"
   },
   "sent": {
-    "morning": "2026-12-16",
+    "morning": "2026-12-17",
     "close": "2026-12-16",
     "weekly": "2026-12-12"
   },
   "morning_headlines": {
-    "2026-12-16": [
-      "Oracle beats, signing $42B in AI infrastructure deals with Google and Meta",
-      "Chip stocks lead pre-market rebound after brutal selloff",
-      "AstraZeneca to buy Rhythm Pharmaceuticals for $11.2B",
-      "Quality Group buys Kardashian's Lemme supplement brand for $1B",
-      "CVR Energy completes $4.2B refinery acquisition from Marathon",
-      "Trimble sells transportation unit to Advent-led consortium for $2.2B",
-      "November retail sales due today, expected to show solid holiday spending",
-      "Employers cut holiday bonuses as labor market cools",
-      "China 10-year yield falls below 1.5% to record low",
-      "NY Fed's Williams signals more rate hikes likely in 2027",
-      "Fed finalizes bank capital rules over rare dissent",
-      "House passes college sports overhaul 218-205",
-      "Grand jury declines to indict former FBI director Comey",
-      "Trump pollster: GOP should embrace enhanced ACA subsidies",
-      "Sen. Warner plans 60-day AI sprint as incoming Intel chair",
-      "Four state AGs sue OpenAI, Anthropic, Google, Meta to halt AI development",
-      "Nvidia gives Amazon up to one year to pay for AI chips",
-      "U.S. AI lead over China widens; distillation crackdown could extend gap",
-      "Wall Street banks settle municipal bond rate-rigging suit for $400M+",
-      "Principal Financial faces three class actions over 401(k) outage"
+    "2026-12-17": [
+      "Futures surge as chip rally extends; Nasdaq futures jump 3%",
+      "Dollar on track for best year since 2015; Bank of America survey shows most crowded trade",
+      "Moderna surges 29%+ in pre-market on cancer vaccine trial update; Merck up 5%",
+      "Sysco completes $29B acquisition of Jetro Restaurant Depot",
+      "Anthropic in talks for $17B chip debt financing with Apollo, Blackstone, and Goldman",
+      "OpenAI targets spring 2027 IPO, could file documents by late February",
+      "First Majestic to acquire Endeavour Silver for $2.6B in stock deal",
+      "Flash PMIs fall but stay above 50, signaling slower growth",
+      "10-year/2-year spread nears inversion at 0.19 percentage points",
+      "Commerce Secretary Lutnick faces Senate hearing on Nvidia chip export controls at 9 a.m. ET",
+      "Bank of England surprises by holding rates at 4%",
+      "House to vote on overriding Trump's late-night Epstein files veto",
+      "Democratic governors threaten to pull National Guard from D.C. and border",
+      "GPT-6.3 Astra raises privacy alarm over viral demos reconstructing shredded documents and guessing PINs",
+      "Four states sue OpenAI, Anthropic, Google, Meta, and SpaceX over 'ultrahazardous' AI safety concerns",
+      "Foxconn fires staff after ~100 Nvidia chips allegedly stolen and smuggled to China",
+      "Dodgers owner Mark Walter and TWG Global negotiate with prosecutors to avoid indictment",
+      "SEC charges Celsius and founder Mashinsky with fraud",
+      "SEC charges 26 individuals in cross-border market manipulation sweep"
     ]
   },
-  "last_run": "2026-12-17T02:54:50+00:00",
+  "last_run": "2026-12-17T12:33:15+00:00",
   "newsletter_seen": [
-    "<20261020123023.47990350.9109@sailthru.com>",
-    "<20261020125125.48016154.523130@sailthru.com>",
-    "<A8.19.06156.083B7DA6@i-04bda43acfd600b5b.mta1vrest.sd.prd.sparkpost>",
-    "<20261020151536.48018230.503820@sailthru.com>",
     "<20261020180853.48020221.412090@sailthru.com>",
     "<20261020212922.48021312.386926@sailthru.com>",
     "<QrGlrnLuTHmHIzr5aRSQMg@geopod-ismtpd-63>",
@@ -548,7 +543,11 @@
     "<20261216100924.48939761.174768@sailthru.com>",
     "<20261216115831.48941723.553644@sailthru.com>",
     "<20261216174729.3.8e94b936c35fcdec@mg-d0.substack.com>",
-    "<55.C8.53568.B68E22B6@i-0517c2676b63ea9d8.mta1vrest.sd.prd.sparkpost>"
+    "<55.C8.53568.B68E22B6@i-0517c2676b63ea9d8.mta1vrest.sd.prd.sparkpost>",
+    "<20261217.093330.d0d4a0b6@mta28>",
+    "<20261217055913.48949009.636970@sailthru.com>",
+    "<20261217.115113.d493f92e@mta31>",
+    "<20261217072900.48964358.579012@sailthru.com>"
   ],
   "close_headlines": {
     "date": "2026-12-16",
