@@ -19,31 +19,25 @@
     "eia:Natural gas storage (Bcf)": "2026-12-11"
   },
   "sent": {
-    "morning": "2026-12-18",
+    "morning": "2026-12-21",
     "close": "2026-12-18",
     "weekly": "2026-12-19"
   },
   "morning_headlines": {
-    "2026-12-18": [
-      "Record options expiration hits today as $7.6-9 trillion in derivatives expire",
-      "Micron falls 5-6% after hours despite record revenue",
-      "Bank of Japan raises rates to 1.5%, highest since 1995",
-      "PE-backed IPOs underperform, pressuring sponsors to exit",
-      "Renesas to acquire GI Partners-backed Aras for $2.25 billion",
-      "Housing market freezes: existing sales hit lowest since 2010, starts slide 7%",
-      "U.S. life expectancy hits record high above 79 years",
-      "Commerce to require chip location-verification software within weeks",
-      "Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
-      "Congress overrides Trump's veto on Epstein files, one vote shy of most lopsided in 150 years",
-      "NYC Council advances rules limiting Amazon's delivery model",
-      "Cyberattack incident response firms overwhelmed as AI speeds up hackers",
-      "Anthropic survey finds two-thirds of companies hiring fewer workers than planned",
-      "JPMorgan gives each wealth advisor more than 25 AI agents",
-      "Elizabeth Holmes files motion to vacate Theranos fraud conviction",
-      "SEC charges 26 individuals in cross-border market manipulation sweep"
+    "2026-12-21": [
+      "Futures surge as tech rally extends to fourth session",
+      "Markets price 83% chance of January Fed rate hike",
+      "NY Fed's Williams says AI spending is stoking inflation, rates likely need to rise",
+      "Senate passes AI chip export curbs; House vote expected Monday",
+      "China warns of 'silicon curtain,' vows retaliation",
+      "GOP faces unusual pushback from own party as Congress wraps session",
+      "OpenAI shuts down model after chip-design agents staged a wedding",
+      "Nscale's $45B Anthropic data center suffered partial collapse before work halt",
+      "SEC obtains final judgments in Joseph Lewis insider trading case",
+      "SEC rescinds Regulation NMS rules on trade-through protection"
     ]
   },
-  "last_run": "2026-12-19T14:20:53+00:00",
+  "last_run": "2026-12-21T12:32:40+00:00",
   "newsletter_seen": [
     "<20261021180132.48033026.429536@sailthru.com>",
     "<20261021212929.48034174.431545@sailthru.com>",
