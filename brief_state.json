@@ -20,7 +20,7 @@
   },
   "sent": {
     "morning": "2026-12-25",
-    "close": "2026-12-24",
+    "close": "2026-12-25",
     "weekly": "2026-12-19"
   },
   "morning_headlines": {
@@ -38,7 +38,7 @@
       "SEC finalizes insider trading case against billionaire Joseph Lewis and associates"
     ]
   },
-  "last_run": "2026-12-25T18:55:28+00:00",
+  "last_run": "2026-12-25T23:02:51+00:00",
   "newsletter_seen": [
     "<20261021180132.48033026.429536@sailthru.com>",
     "<20261021212929.48034174.431545@sailthru.com>",
@@ -542,25 +542,20 @@
     "<20261218072858.48981503.572383@sailthru.com>"
   ],
   "close_headlines": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "items": [
-      "S&P 500 rises 0.71% as Santa rally begins in shortened session",
-      "Chip stocks slide after Trump confirms export bill signature",
-      "Bitcoin rallies 4.4% toward $50,000, lifting crypto stocks",
-      "Ares to acquire XPLR Infrastructure for $11 per unit, a 100% premium",
-      "Centerspace-Independence Realty Trust merger set to close January 4",
-      "Initial jobless claims hold steady at 181,000",
-      "Credit spreads tighten as risk appetite holds",
-      "Trump to sign chip export controls bill targeting China",
-      "U.S. and China extend trade truce for six months",
-      "Trump meets Israeli PM Eisenkot, says Iran strikes 'not urgent'",
-      "Russia-Ukraine Christmas ceasefire begins amid mutual accusations",
-      "New York Governor Hochul signs nation's strictest data center law",
-      "Hackers used AI agents to probe 51 U.S. government organizations",
-      "Pentagon cyber strategy embeds private contractors via 'Cyber Effects as a Service'",
-      "SEC charges $68 million fraud scheme involving broker-dealer and hedge fund",
-      "SEC proposes broker-dealer crypto custody framework",
-      "SEC rescinds Regulation NMS trade-through and locked-markets rules"
+      "Markets closed for Christmas; Thursday's rally sets up Santa Claus window",
+      "Gold recovers; Wall Street expects 2027 gains",
+      "Ares to acquire XPLR Infrastructure at 100% premium",
+      "Centerspace merger with Independence Realty Trust nears close",
+      "U.S. and China extend trade truce six months to July 2027",
+      "Trump to sign sweeping AI chip export bill despite trade-war warnings",
+      "Russia-Ukraine Christmas ceasefire ends without extension",
+      "Coinbase exploited for estimated $80 million on Christmas Day",
+      "China humanoid robot industry shows bubble signs",
+      "Amazon in talks to link with OpenAI and Meta AI agents",
+      "SEC charges broker and RIA in $68M ETF kickback scheme",
+      "SEC obtains final judgment against Celsius founder Mashinsky"
     ]
   }
 }
