@@ -19,29 +19,26 @@
     "eia:Natural gas storage (Bcf)": "2026-12-11"
   },
   "sent": {
-    "morning": "2026-12-28",
+    "morning": "2026-12-29",
     "close": "2026-12-28",
     "weekly": "2026-12-26"
   },
   "morning_headlines": {
-    "2026-12-28": [
-      "Futures slide as U.S. strikes Cuba overnight",
-      "Tech stocks lead pre-market weakness",
-      "KKR jumps 5.4% in pre-market",
-      "China's bond yield hits record low, signaling deflation fears",
-      "Trump calls the Fed America's 'most dangerous enemy'",
-      "Trump will not sign AI chip export bill but lets it become law",
-      "U.S. launches airstrikes on Cuba, destroying drone facilities",
-      "China and Russia condemn Cuba strikes, pledge support for Havana",
-      "Singapore charges Megaspeed in Nvidia chip-smuggling case",
-      "China submits draft AI law to legislature for first reading",
-      "AI-assisted hackers hit 50+ Chinese payment firms on Christmas Eve",
-      "SEC charges 26 individuals and 8 entities in cross-border fraud sweep",
-      "SEC charges whiskey company Uncle Nearest and founders for revenue fraud",
-      "Harvard Law Forum: Managing litigation risk for PE and VC managers"
+    "2026-12-29": [
+      "Futures slightly lower as geopolitical uncertainty lingers",
+      "OpenAI suppliers slide premarket on revenue miss report",
+      "Great Outdoors Group launches $3.05 tender offer for Sportsman's Warehouse",
+      "Ares-backed buyer to take XPLR Infrastructure private at $11 per unit",
+      "UN Security Council holds emergency meeting on US Cuba strikes today",
+      "Democrats push war powers measure over Cuba",
+      "Polymarket trades on Cuba strikes raise insider trading suspicion",
+      "Google discloses Gemini code theft after Christmas breach",
+      "Anthropic apologizes for hidden Claude tracking tool, deletes collected data",
+      "SEC obtains final judgments in Joseph Lewis insider trading case",
+      "SEC charges Celsius and Alex Mashinsky with fraud"
     ]
   },
-  "last_run": "2026-12-29T04:29:50+00:00",
+  "last_run": "2026-12-29T15:04:05+00:00",
   "newsletter_seen": [
     "<20261021180132.48033026.429536@sailthru.com>",
     "<20261021212929.48034174.431545@sailthru.com>",
