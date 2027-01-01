@@ -20,7 +20,7 @@
   },
   "sent": {
     "morning": "2027-01-01",
-    "close": "2026-12-31",
+    "close": "2027-01-01",
     "weekly": "2026-12-26"
   },
   "morning_headlines": {
@@ -38,7 +38,7 @@
       "SEC Pursues $38M Ponzi Scheme by Twice-Convicted Fraudster"
     ]
   },
-  "last_run": "2027-01-01T20:16:57+00:00",
+  "last_run": "2027-01-01T23:03:05+00:00",
   "newsletter_seen": [
     "<20261021180132.48033026.429536@sailthru.com>",
     "<20261021212929.48034174.431545@sailthru.com>",
@@ -542,25 +542,22 @@
     "<20261218072858.48981503.572383@sailthru.com>"
   ],
   "close_headlines": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "items": [
-      "Stocks End 2026 Lower as Iran Fears and Rising Yields Weigh",
-      "10-Year Yield Spikes to 5.20%, Highest Year-End Since 2001",
-      "Oil Surges 5%+ on Iran Strike Reports",
-      "American Industrial Technologies Files $450M SPAC Merger",
-      "Initial Jobless Claims Edge Up to 188,000",
-      "Trump Signs 15% Refined Copper Tariff",
-      "Trump Raises Canadian Auto Tariffs to 35%",
-      "Trump Says He Hasn't Decided on New Iran Strikes",
-      "Russia-Ukraine New Year Truce Begins",
-      "Zeldin Named Acting UN Ambassador",
-      "xAI Launches Grok 5 Beta",
-      "Anthropic Stock Falls Amid Lockup, Lawsuit, SpaceX Dispute",
-      "FCC Authorizes Nvidia-Backed Starcloud for 88,000 Orbital Data Center Satellites",
-      "ChatGPT Desktop Uploads Code Despite Privacy Settings",
-      "SEC Charges Broker and Adviser Over $68M in Hidden ETF Trading Costs",
-      "SEC Charges Freedom Holding and CEO Timur Turlov with Fraud",
-      "Groq Seeks Dismissal of $20B Nvidia Licensing Lawsuit"
+      "Markets Closed for New Year's Day; Thursday's Session Ended 2026 With Losses",
+      "Oil Surges Nearly 6% on Iran Tensions and Copper Tariffs",
+      "Copper Miners Rally on New 15% Tariff; Domestic Producers Benefit",
+      "Billion-Dollar Startup Acquisitions Surge in 2026, Led by AI and Biotech",
+      "U.S. Startups Raised Record $618.5 Billion in 2026",
+      "Trump's 15% Copper Tariff Takes Effect Today",
+      "Incoming House Speaker Calls for Pause on Advanced AI Models",
+      "U.S. and Israel Launch Major New Strikes on Iran",
+      "UK Withdraws Diplomats From Iran Amid Strike Reports",
+      "State AI Safety Laws Take Effect in New York and Illinois",
+      "Arcee Releases Open-Weight Base Models Up to 426 Billion Parameters",
+      "Anthropic Discloses Accidental Data Sharing With Fraud-Detection Vendor",
+      "SEC Charges Broker-Dealer and Adviser in $68 Million ETF Fraud",
+      "SEC Pursues $38 Million Ponzi Scheme by Twice-Convicted Fraudster"
     ]
   }
 }
